@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VerifyDesk checks sample invoices and bank statements in your browser: it extracts the fields, verifies the figures and lists anything that does not add up. Demo with synthetic data.">
+    <title>VerifyDesk · Invoice and statement checks in your browser</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Verify<span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#documents">Documents</a>
+        <a href="#fields">Fields</a>
+        <a href="#checks">Checks</a>
+        <a href="#exports">Exports</a>
+        <a href="#assistant">Ask VerifyDesk</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Demo · Synthetic data only · Nothing is uploaded</p>
+        <h1 id="welcome">Do the figures on this invoice actually add up?</h1>
+        <p>VerifyDesk reads an invoice or a bank statement, extracts its fields and checks the
+          arithmetic: line items against the subtotal, subtotal plus tax against the total, and
+          transaction IDs against the ones it has already seen. Anything that does not add up
+          is listed as an exception, with the expected and actual values.</p>
+        <p id="demo-note" class="note">Demo site: every document here is synthetic sample data, and a document
+          you pick is read in this browser only — it is never uploaded or stored. If you use the
+          assistant, it sends your messages, and the page data it reads, to the LLM provider you choose.</p>
+      </section>
+
+      <section id="documents" aria-labelledby="documents-heading">
+        <h2 id="documents-heading">1. Put a document on the desk</h2>
+        <p>Start with a built-in sample. Four invoices and one statement, each synthetic:
+          one is clean, and the others carry a deliberate mistake for the checks to catch.</p>
+        <ul id="sample-list" class="sample-list"></ul>
+        <div class="panel">
+          <h3>Or pick your own PDF</h3>
+          <label for="pdf-file">PDF file (read in this browser, never uploaded)</label>
+          <input id="pdf-file" type="file" accept="application/pdf,.pdf">
+          <button id="pdf-extract-button" type="button">Extract the text</button>
+          <p id="pdf-status" class="note" role="status"></p>
+          <p class="note">Limit: only PDFs with a text layer can be read. A scanned page or a
+            photo of a document has no text layer, and VerifyDesk cannot read it — there is no OCR.</p>
+        </div>
+        <p id="doc-status" class="note" role="status">No document loaded yet.</p>
+        <pre id="doc-text" class="doc-text" aria-label="The loaded document's text"></pre>
+      </section>
+
+      <section id="fields" aria-labelledby="fields-heading">
+        <h2 id="fields-heading">2. Extracted fields</h2>
+        <p>These values are read from the document's text. A field that is not in the document
+          shows as “not found” — VerifyDesk never guesses one.</p>
+        <table class="fields-table">
+          <thead>
+            <tr><th scope="col">Field</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody id="fields-body"></tbody>
+        </table>
+      </section>
+
+      <section id="checks" aria-labelledby="checks-heading">
+        <h2 id="checks-heading">3. Checks</h2>
+        <p>The checks are fixed rules, run exactly the same way every time: missing fields,
+          line items against the subtotal, subtotal plus tax against the total, a transaction
+          ID already seen on another verified document, and statement entries against the
+          closing balance. Checking never changes the document.</p>
+        <button id="verify-button" type="button">Run the checks</button>
+        <p id="check-summary" class="note" role="status">Not checked yet.</p>
+        <ul id="exceptions-list" class="exceptions"></ul>
+      </section>
+
+      <section id="exports" aria-labelledby="exports-heading">
+        <h2 id="exports-heading">4. Export</h2>
+        <p>Export the fields and the check result as a CSV file, downloaded in your browser.
+          Releasing a report only marks it as released on this page — nothing is sent anywhere,
+          and a released report cannot be withdrawn here.</p>
+        <button id="export-csv-button" type="button">Export CSV</button>
+        <button id="export-report-button" type="button">Release the report</button>
+        <ul id="exports-list" class="exports"></ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask VerifyDesk</h2>
+        <p>Ask the assistant to load a sample, show its fields, run the checks or export the
+          result. It works through three specialists — an extractor, a verifier and a
+          reporter — and it can only do what this page can do.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <p>VerifyDesk · A demo of in-browser document checks · All sample data is synthetic ·
+        Documents are read locally and never uploaded.</p>
+    </footer>
+  </body>
+</html>

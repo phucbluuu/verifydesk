@@ -1,0 +1,10 @@
+Synthetic demo data
+Invoice INV-2026-004
+Date: 2026-11-30
+Seller: Example Supplies Co (synthetic)
+Buyer: Example SMB Ltd (synthetic)
+Item: Reconciliation check - Qty 2 - 20.00 USD
+Subtotal: 20.00 USD
+Tax (VAT 10%): 2.00 USD
+Total: 22.00 USD
+Currency: USD

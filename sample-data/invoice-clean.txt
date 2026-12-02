@@ -1,0 +1,12 @@
+Synthetic demo data
+Invoice INV-2026-001
+Date: 2026-11-28
+Seller: Example Supplies Co (synthetic)
+Buyer: Example SMB Ltd (synthetic)
+Item: Bank statement conversion service - Qty 1 - 60.00 USD
+Item: Reconciliation check - Qty 1 - 40.00 USD
+Subtotal: 100.00 USD
+Tax (VAT 10%): 10.00 USD
+Total: 110.00 USD
+Currency: USD
+Transaction ID: TXN-SYN-20261128-001

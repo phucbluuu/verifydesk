@@ -1,0 +1,18 @@
+{
+  "id": "invoice-total-mismatch",
+  "kind": "invoice",
+  "title": "Invoice INV-2026-002 — the printed total does not add up",
+  "synthetic": true,
+  "note": "Synthetic demo data. Written for the VerifyDesk demo; not a real document.",
+  "text": "Synthetic demo data\nInvoice INV-2026-002\nDate: 2026-11-29\nSeller: Example Supplies Co (synthetic)\nBuyer: Example SMB Ltd (synthetic)\nItem: Bank statement conversion service - Qty 1 - 25.00 USD\nItem: Reconciliation check - Qty 1 - 25.00 USD\nSubtotal: 50.00 USD\nTax (VAT 10%): 5.00 USD\nTotal: 60.00 USD\nCurrency: USD\nTransaction ID: TXN-SYN-20261129-002",
+  "fields": {
+    "date": "2026-11-29",
+    "seller": "Example Supplies Co (synthetic)",
+    "buyer": "Example SMB Ltd (synthetic)",
+    "invoice_no": "INV-2026-002",
+    "total": "60.00",
+    "tax": "5.00",
+    "currency": "USD",
+    "transaction_id": "TXN-SYN-20261129-002"
+  }
+}

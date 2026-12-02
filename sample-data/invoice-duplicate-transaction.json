@@ -1,0 +1,18 @@
+{
+  "id": "invoice-duplicate-transaction",
+  "kind": "invoice",
+  "title": "Invoice INV-2026-003 — reuses the transaction ID of invoice INV-2026-001",
+  "synthetic": true,
+  "note": "Synthetic demo data. Written for the VerifyDesk demo; not a real document.",
+  "text": "Synthetic demo data\nInvoice INV-2026-003\nDate: 2026-11-30\nSeller: Example Supplies Co (synthetic)\nBuyer: Example SMB Ltd (synthetic)\nItem: Bank statement conversion service - Qty 1 - 60.00 USD\nSubtotal: 60.00 USD\nTax (VAT 10%): 6.00 USD\nTotal: 66.00 USD\nCurrency: USD\nTransaction ID: TXN-SYN-20261128-001",
+  "fields": {
+    "date": "2026-11-30",
+    "seller": "Example Supplies Co (synthetic)",
+    "buyer": "Example SMB Ltd (synthetic)",
+    "invoice_no": "INV-2026-003",
+    "total": "66.00",
+    "tax": "6.00",
+    "currency": "USD",
+    "transaction_id": "TXN-SYN-20261128-001"
+  }
+}

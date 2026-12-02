@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "verifydesk",
+        "VerifyDesk Intake"
+      ],
+      "front_man": "VerifyDesk Intake",
+      "network": "verifydesk",
+      "url": "verifydesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "verifydesk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
