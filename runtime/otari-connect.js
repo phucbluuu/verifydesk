@@ -67,7 +67,7 @@ export class OtariConnect {
   /**
    * The model a connected setup uses. The visitor can pick another one in the panel.
    */
-  static MODEL = "alibaba/qwen3.8-flash";
+  static MODEL = "deepseek/deepseek-v4-flash";
 
   /**
    * The spending limit, in US dollars, the consent screen suggests for the key. The
