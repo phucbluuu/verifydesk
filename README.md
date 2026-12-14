@@ -37,7 +37,7 @@ node <agentify-website skill>/scripts/build_network.mjs verifydesk.hocon --manif
    the assistant answers questions and drives the desk: load a sample, extract
    fields, run the checks, export the CSV. The manifest's default router is
    Otari (`https://api.otari.ai/api/v1`, suggested model
-   `alibaba/qwen3.8-flash`); OpenRouter works as an alternative by changing the
+   `deepseek/deepseek-v4-flash`); OpenRouter works as an alternative by changing the
    router in the settings. Messages and the page data the assistant reads go to
    the provider the visitor chose.
 2. **No-key demo mode.** Without a key the chat cannot answer, but the desk
