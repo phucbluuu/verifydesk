@@ -56,7 +56,7 @@ class AgentifiedSiteTest {
     ]);
     assert.equal(manifest.llm_router.base_url, "https://api.otari.ai/api/v1");
     assert.equal(manifest.llm_router.byok_router, "https://api.otari.ai/api/v1");
-    assert.equal(config.llm_config.model_name, "alibaba/qwen3.8-flash");
+    assert.equal(config.llm_config.model_name, "deepseek/deepseek-v4-flash");
   }
 
   /**
